@@ -42,7 +42,7 @@ object DouyinParser : KotlinPlugin(
     JvmPluginDescription(
         id = "com.bcz.douyin",
         name = "DouyinParser",
-        version = "1.3.0"
+        version = "1.0.1"
     )
 ) {
     private val jsonConfig = Json { ignoreUnknownKeys = true; isLenient = true; coerceInputValues = true }
@@ -71,7 +71,7 @@ object DouyinParser : KotlinPlugin(
             if (link != null) {
                 launch {
                     try {
-                        val apiUrl = "https://api.pearktrue.cn/api/video/douyin/?url=$link"
+                        val apiUrl = "https://api.bugpk.com/api/douyin/?url=$link"
                         val parsed = parseV2obApi(apiUrl)
                         if (parsed != null && parsed.first.isNotBlank()) {
                             val (videoUrl, coverUrl, title) = parsed
